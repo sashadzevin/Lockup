@@ -1,0 +1,719 @@
+/* ==========================================================================
+   Notre Dame Student Dashboard Core Stylesheet (Vanilla CSS)
+   ========================================================================== */
+
+/* Modern CSS Reset & Variable Definitions */
+:root {
+    --color-nd-navy: hsl(216, 71%, 17%);
+    --color-nd-navy-rgb: 13, 38, 76;
+    --color-nd-navy-light: hsl(216, 60%, 25%);
+    --color-nd-navy-dark: hsl(216, 80%, 10%);
+    --color-nd-gold: hsl(43, 70%, 50%);
+    --color-nd-gold-rgb: 217, 166, 38;
+    --color-nd-gold-light: hsl(43, 85%, 60%);
+    --color-nd-gold-dark: hsl(43, 75%, 40%);
+    
+    --color-bg-gray: hsl(0, 0%, 93%);
+    --color-white: hsl(0, 0%, 100%);
+    --color-red: hsl(354, 70%, 54%);
+    --color-red-light: hsl(354, 85%, 96%);
+    --color-text-secondary: hsl(0, 0%, 45%);
+    
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-serif: 'Playfair Display', Georgia, Cambria, "Times New Roman", Times, serif;
+    --font-mono: 'SFMono-Regular', Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    
+    --shadow-premium: 0 10px 30px -5px rgba(0, 0, 0, 0.15), 0 4px 12px -2px rgba(0, 0, 0, 0.1);
+    --shadow-inset: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+    --transition-standard: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-sheet: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: radial-gradient(circle at top, hsl(216, 40%, 95%) 0%, hsl(216, 20%, 80%) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-nd-navy-dark);
+    overflow-x: hidden;
+}
+
+/* App Container (Simulating high-end mobile interface) */
+.app-container {
+    width: 100%;
+    max-width: 440px;
+    height: 90vh;
+    min-height: 680px;
+    max-height: 850px;
+    background-color: var(--color-bg-gray);
+    border-radius: 24px;
+    box-shadow: var(--shadow-premium);
+    border: 4px solid var(--color-nd-navy);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* --- HIGH-READABILITY SCHOOL HEADER BANNER --- */
+.school-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+}
+
+.school-title {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--color-white);
+    background-color: var(--color-nd-navy);
+    letter-spacing: 3px;
+    padding: 20px 10px 14px 10px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.school-subtitle {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-nd-navy);
+    background-color: var(--color-nd-gold);
+    letter-spacing: 1.5px;
+    padding: 7px 10px;
+    width: 100%;
+    text-align: center;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* --- MAIN BODY CANVAS --- */
+.main-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px 24px;
+    background-color: hsla(0, 0%, 100%, 0.4);
+    backdrop-filter: blur(10px);
+}
+
+.spacer-top {
+    flex-grow: 1.5;
+}
+.spacer-bottom {
+    flex-grow: 1;
+}
+
+/* Institutional Points Balance Card */
+.balance-card {
+    background-color: var(--color-nd-navy);
+    border: 2px solid var(--color-nd-gold);
+    border-radius: 16px;
+    padding: 26px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-premium);
+    transition: var(--transition-standard);
+    position: relative;
+    overflow: hidden;
+}
+
+.balance-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, hsla(43, 70%, 50%, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.balance-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px -5px rgba(0, 0, 0, 0.25), 0 8px 20px -5px rgba(217, 166, 38, 0.2);
+}
+
+.card-caption {
+    font-size: 11px;
+    font-weight: 700;
+    color: hsla(43, 70%, 50%, 0.9);
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+    font-family: var(--font-sans);
+}
+
+.balance-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+}
+
+.points-value {
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--color-nd-gold);
+    font-family: var(--font-sans);
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+/* SVG Icon Base Styling */
+.icon {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+    vertical-align: middle;
+}
+.icon-large {
+    width: 42px;
+    height: 42px;
+}
+.icon-medium {
+    width: 32px;
+    height: 32px;
+}
+.icon-xl {
+    width: 72px;
+    height: 72px;
+}
+.icon-gold {
+    stroke: var(--color-nd-gold);
+}
+.icon-navy {
+    stroke: var(--color-nd-navy);
+}
+.icon-white {
+    stroke: var(--color-white);
+}
+
+/* Buttons and Navigation */
+.navigation-commands {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.btn {
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: var(--transition-standard);
+    width: 100%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-navy {
+    background-color: var(--color-nd-navy);
+    color: var(--color-white);
+}
+.btn-navy:hover {
+    background-color: var(--color-nd-navy-light);
+    box-shadow: 0 6px 15px rgba(13, 38, 76, 0.3);
+}
+
+.btn-gold {
+    background-color: var(--color-nd-gold);
+    color: var(--color-nd-navy);
+}
+.btn-gold:hover {
+    background-color: var(--color-nd-gold-light);
+    box-shadow: 0 6px 15px rgba(217, 166, 38, 0.3);
+}
+
+/* Developer Options Area */
+.app-dev-options {
+    background-color: hsla(0, 0%, 0%, 0.05);
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+.dev-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+}
+.dev-toggle input {
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   MODAL / SHEET SYSTEM (Slide-up sheets matching SwiftUI)
+   ========================================================================== */
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+    transition: opacity 0.3s ease;
+}
+
+.modal-content {
+    width: 100%;
+    background-color: var(--color-white);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    transform: translateY(0);
+    transition: var(--transition-sheet);
+    max-height: 95%;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+.hidden .modal-content {
+    transform: translateY(100%);
+}
+
+/* TIMER MODAL VIEW SPECIFICS */
+.timer-modal-content {
+    height: 80%;
+    background-color: var(--color-white);
+    padding: 30px 24px;
+    text-align: center;
+    align-items: center;
+}
+
+.modal-icon-container {
+    margin-bottom: 16px;
+    animation: heartbeat 2s infinite ease-in-out;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-nd-navy);
+    margin-bottom: 12px;
+}
+
+.warning-box {
+    background-color: var(--color-red-light);
+    border-left: 4px solid var(--color-red);
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    max-width: 90%;
+    text-align: left;
+}
+
+.integrity-clause {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--color-nd-navy-dark);
+}
+
+.integrity-clause strong {
+    color: var(--color-red);
+}
+
+.timer-countdown {
+    font-family: var(--font-mono);
+    font-size: 60px;
+    font-weight: 700;
+    color: var(--color-nd-navy);
+    background-color: hsla(43, 70%, 50%, 0.15);
+    padding: 12px 30px;
+    border-radius: 10px;
+    display: inline-block;
+    letter-spacing: 2px;
+    border: 1px solid rgba(217, 166, 38, 0.2);
+    box-shadow: var(--shadow-inset);
+    margin: 20px 0;
+}
+
+.btn-destructive {
+    border: none;
+    background: none;
+    color: var(--color-red);
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    width: 100%;
+    padding: 16px;
+    border-radius: 8px;
+    transition: var(--transition-standard);
+}
+
+.btn-destructive:hover {
+    background-color: var(--color-red-light);
+}
+
+/* ==========================================================================
+   REWARDS STORE SHEET (MODAL) SPECIFICS
+   ========================================================================== */
+.store-modal-content {
+    height: 92%;
+    background-color: var(--color-nd-navy);
+    color: var(--color-white);
+}
+
+.store-header {
+    width: 100%;
+}
+
+.store-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--color-nd-gold);
+    letter-spacing: 3px;
+    padding: 20px 24px 12px 24px;
+    text-align: center;
+    background-color: var(--color-nd-navy);
+}
+
+.gold-accent-line {
+    background-color: var(--color-nd-gold);
+    height: 3px;
+    width: 100%;
+}
+
+.store-scroll-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Ledger Balance Card inside Store */
+.ledger-card {
+    background-color: rgba(13, 38, 76, 0.6);
+    border: 1.5px solid var(--color-nd-gold);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.ledger-caption {
+    font-size: 11px;
+    font-weight: 700;
+    color: hsla(43, 70%, 50%, 0.8);
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.ledger-value-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--color-nd-gold);
+}
+
+/* Store Section Headers */
+.section-header {
+    text-align: left;
+}
+
+.section-header h3 {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-nd-gold);
+    letter-spacing: 1.5px;
+}
+
+.flex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Reward Row Cards */
+.reward-rows-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.reward-row {
+    background-color: rgba(13, 38, 76, 0.4);
+    border: 1px solid rgba(217, 166, 38, 0.4);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    gap: 16px;
+    transition: var(--transition-standard);
+}
+
+.reward-row:hover {
+    border-color: var(--color-nd-gold);
+    background-color: rgba(13, 38, 76, 0.5);
+}
+
+.reward-icon-col {
+    width: 35px;
+    display: flex;
+    justify-content: center;
+    padding-top: 4px;
+}
+
+.reward-info-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.reward-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-nd-gold);
+}
+
+.reward-description {
+    font-size: 12px;
+    color: hsla(43, 70%, 50%, 0.8);
+    line-height: 1.4;
+}
+
+.btn-redeem {
+    border: none;
+    outline: none;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    align-self: flex-start;
+    margin-top: 4px;
+    transition: var(--transition-standard);
+    background-color: var(--color-nd-gold);
+    color: var(--color-nd-navy);
+}
+
+.btn-redeem:hover:not(:disabled) {
+    background-color: var(--color-nd-gold-light);
+    transform: translateY(-1px);
+}
+
+.btn-redeem:disabled {
+    background-color: rgba(120, 120, 120, 0.3);
+    color: rgba(255, 255, 255, 0.4);
+    cursor: not-allowed;
+}
+
+/* Pending Orders / In-Progress List */
+.pending-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pending-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pending-order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(13, 38, 76, 0.3);
+    border: 1px solid rgba(217, 166, 38, 0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.pending-order-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.pending-order-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pending-order-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-nd-gold);
+}
+
+.pending-order-time {
+    font-size: 10px;
+    color: rgba(217, 166, 38, 0.6);
+}
+
+.pending-order-status {
+    background-color: var(--color-nd-gold);
+    color: var(--color-nd-navy);
+    font-size: 11px;
+    font-weight: 900;
+    padding: 5px 10px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-nd-navy);
+    border-radius: 50%;
+    animation: pulse 1.2s infinite ease-in-out;
+}
+
+/* Spinner Loader */
+.spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(217, 166, 38, 0.2);
+    border-top: 2px solid var(--color-nd-gold);
+    border-radius: 50%;
+    animation: spin 1s infinite linear;
+}
+
+.store-footer {
+    background-color: var(--color-nd-navy);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid rgba(217, 166, 38, 0.1);
+}
+
+/* ==========================================================================
+   CUSTOM LEDGER ALERT DIALOG
+   ========================================================================== */
+.alert-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(3px);
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: opacity 0.2s ease;
+}
+
+.alert-box {
+    background-color: var(--color-white);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 290px;
+    text-align: center;
+    box-shadow: var(--shadow-premium);
+    overflow: hidden;
+    animation: alertBounce 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.alert-box h3 {
+    font-size: 17px;
+    font-weight: 600;
+    padding: 20px 16px 8px 16px;
+    color: var(--color-nd-navy-dark);
+}
+
+.alert-box p {
+    font-size: 13px;
+    padding: 0 20px 20px 20px;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+}
+
+.alert-box button {
+    border: none;
+    outline: none;
+    background: none;
+    width: 100%;
+    padding: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    color: hsl(216, 71%, 40%);
+    border-top: 0.5px solid rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.alert-box button:hover {
+    background-color: rgba(0,0,0,0.02);
+}
+
+.alert-box button:active {
+    background-color: rgba(0,0,0,0.05);
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+@keyframes pulse {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes alertBounce {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
